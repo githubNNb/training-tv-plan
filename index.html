@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>训练计划（电视版）</title>
+<style>
+:root{
+  --bg:#f4f1ea; --bg2:#ffffff; --card:#ffffff; --card2:#fbf9f5;
+  --text:#171a1e; --muted:#5b6572; --line:#e2ddd2;
+  --accent:#e85d1a; --accent-ink:#fff;
+  --a:#e85d1a; --b:#0e7a5f; --c:#1a6fd6; --d:#7c3aed;
+  --focus:#ffbf00;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1117; --bg2:#121820; --card:#171f2a; --card2:#1c2736; --text:#f2f5f9; --muted:#a8b3c2; --line:#2a3648; --focus:#ffd60a; }
+}
+*{box-sizing:border-box}
+html{ font-size:clamp(17px, 0.55vw + 12px, 30px); }
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus{outline:none}
+:focus-visible{outline:0.18em solid var(--focus);outline-offset:0.12em;box-shadow:0 0 0 0.35em rgba(0,0,0,.25)}
+.tv-wrap{max-width:3840px;margin:0 auto;padding:1.2em 2.2vw 2em}
+.topbar{display:flex;flex-wrap:wrap;gap:1em;align-items:flex-start;justify-content:space-between;padding:0.6em 0 1em;border-bottom:2px solid var(--line)}
+.datebox p{margin:0}
+.eyebrow{font-size:0.95em;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.today-title{font-size:clamp(28px,2.6vw,92px);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:.15em 0}
+.today-sub{font-size:clamp(18px,1.15vw,40px);color:var(--muted);max-width:62ch}
+.meta-pills{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.7em}
+.pill{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:.95em}
+.pill strong{color:var(--accent)}
+.actions{display:flex;gap:.6em;flex-wrap:wrap}
+.btn{min-height:56px;padding:.7em 1.1em;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1em}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav{display:flex;gap:.6em;flex-wrap:wrap;padding:1em 0}
+.nav button{min-height:60px;padding:.7em 1.2em;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:1.05em}
+.nav button[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1.2em;margin-top:.4em}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.big-card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:1.2em 1.3em}
+.letter{font-size:clamp(72px,7vw,240px);line-height:.9;font-weight:950;letter-spacing:-.04em}
+.letter.a{color:var(--a)} .letter.b{color:var(--b)} .letter.c{color:var(--c)} .letter.d{color:var(--d)}
+.plan-name{font-size:clamp(26px,1.9vw,64px);font-weight:900;line-height:1.1;margin:.2em 0}
+.plan-desc{font-size:clamp(18px,1.05vw,36px);color:var(--muted)}
+.day-switch{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
+.day-switch button{min-width:3.4em;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card2);font-weight:900;font-size:1.1em;padding:.5em .8em}
+.day-switch button.active{background:var(--text);color:var(--bg)}
+.timer{background:#111827;color:#fff;border-radius:24px;padding:1.1em 1.2em}
+@media(prefers-color-scheme: light){.timer{background:#171a1e}}
+.timer-num{font-size:clamp(56px,5vw,160px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+.timer-btns{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.8em}
+.timer-btns button{min-height:56px;padding:.6em 1em;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:#fff;color:#111;font-weight:800}
+.section-title{font-size:clamp(24px,1.7vw,56px);font-weight:900;margin:1.1em 0 .5em}
+.ex-list{display:flex;flex-direction:column;gap:.7em}
+.ex-row{display:grid;grid-template-columns:3.2em 1fr auto;gap:1em;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:.9em 1em}
+@media(max-width:640px){.ex-row{grid-template-columns:2.6em 1fr} .ex-sets{grid-column:2}}
+.ex-num{width:2.6em;height:2.6em;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:1.1em}
+.ex-name{font-weight:900;font-size:clamp(20px,1.25vw,42px);line-height:1.2}
+.ex-tip{color:var(--muted);font-size:clamp(17px,0.95vw,32px);margin-top:.15em}
+.ex-sets{font-weight:900;font-size:clamp(18px,1.1vw,36px);white-space:nowrap;background:var(--card2);border:1.5px solid var(--line);padding:.45em .7em;border-radius:999px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid4{grid-template-columns:1fr}}
+.day-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1em 1.1em;text-align:left;width:100%}
+.day-card h3{margin:.2em 0;font-size:1.35em;line-height:1.2}
+.day-card ul{margin:.6em 0 0;padding-left:1.1em;color:var(--muted);font-size:.98em}
+.day-card li{margin:.25em 0}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+@media(max-width:700px){.kpi-row{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:1em}
+.kpi b{font-size:clamp(28px,2vw,64px);line-height:1;display:block}
+.kpi span{color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+.info-card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:1.1em 1.2em}
+.info-card h3{margin:0 0 .5em;font-size:1.3em}
+.info-card p,.info-card li{color:var(--muted);font-size:1em}
+.info-card ul{padding-left:1.2em}
+.warn{border-color:#f59e0b;background:#fffbeb}
+@media(prefers-color-scheme: dark){.warn{background:#2a2110}}
+.hidden{display:none !important}
+.footer{margin-top:2em;padding-top:1em;border-top:2px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;font-size:.95em}
+kbd{background:var(--text);color:var(--bg);padding:.1em .45em;border-radius:.35em;font-family:inherit;font-weight:800;font-size:.9em}
+</style>
+</head>
+<body>
+<div class="tv-wrap">
+  <header class="topbar">
+    <div class="datebox">
+      <p class="eyebrow" id="dateLine">—</p>
+      <h1 class="today-title" id="heroTitle">今日训练</h1>
+      <p class="today-sub">酒店零器械 · 每次约 60 分钟 · 晚上 17:30 开始，不影响白天讲课。遥控器方向键移动，确认键打开。</p>
+      <div class="meta-pills">
+        <span class="pill">形式 <strong>酒店零器械 · 自重训练</strong></span>
+        <span class="pill">时长 <strong>每次约 60 分钟</strong></span>
+        <span class="pill">时间 <strong>晚上 17:30</strong></span>
+        <span class="pill">频率 <strong>每周 4 练</strong> A → B → C → D</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refreshBtn">↻ 刷新同步最新计划</button>
+      <button class="btn primary" id="startBtn">开始今日训练 ↓</button>
+    </div>
+  </header>
+
+  <nav class="nav" role="tablist" aria-label="页面切换">
+    <button role="tab" aria-selected="true" data-view="today" tabindex="0">今日训练</button>
+    <button role="tab" aria-selected="false" data-view="all" tabindex="0">四日计划 A / B / C / D</button>
+    <button role="tab" aria-selected="false" data-view="diet" tabindex="0">饮食要点</button>
+    <button role="tab" aria-selected="false" data-view="guide" tabindex="0">作息与说明</button>
+  </nav>
+
+  <!-- TODAY -->
+  <section id="view-today">
+    <div class="hero">
+      <div class="big-card">
+        <div style="display:flex;gap:1em;align-items:flex-start">
+          <div class="letter a" id="bigLetter">A</div>
+          <div>
+            <div class="plan-name" id="planName">上肢 + 核心</div>
+            <p class="plan-desc" id="planDesc">推力为主，从上斜俯卧撑起步，稳步进阶。做不动就降阶，不要硬撑到变形。</p>
+            <p style="margin:.6em 0 0;font-weight:700" id="scheduleHint">—</p>
+          </div>
+        </div>
+        <div class="day-switch" aria-label="切换训练日">
+          <button data-day="A">A 上肢</button>
+          <button data-day="B">B 腿部</button>
+          <button data-day="C">C 燃脂呼吸</button>
+          <button data-day="D">D 全身循环</button>
+        </div>
+        <p style="color:var(--muted);margin:.8em 0 0">电视上点 A / B / C / D 就能预览任意一天，不影响本周安排。C 天默认中等强度、低冲击版。</p>
+      </div>
+      <div class="timer" aria-label="休息计时器">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap">
+          <strong style="font-size:1.1em">组间休息计时</strong><span style="opacity:.75">默认 60 秒</span>
+        </div>
+        <div class="timer-num" id="timerNum">01:00</div>
+        <div style="display:flex;gap:.5em;flex-wrap:wrap">
+          <button data-sec="30" class="preset" style="min-height:48px;padding:.4em .8em;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700">30秒</button>
+          <button data-sec="60" class="preset" style="min-height:48px;padding:.4em .8em;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700">60秒</button>
+          <button data-sec="90" class="preset" style="min-height:48px;padding:.4em .8em;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700">90秒</button>
+        </div>
+        <div class="timer-btns">
+          <button id="timerStart">▶ 开始 / 暂停</button>
+          <button id="timerReset">重置</button>
+        </div>
+        <p style="opacity:.8;margin:.7em 0 0">组间休息时看这个计时就行，不用掏手机。</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="listTitle">A 日动作清单 · 约 60 分钟</h2>
+    <div class="ex-list" id="exList"></div>
+
+    <div class="info-card warn" style="margin-top:1em">
+      <h3>⚠ 安全提示 — 先看完再练</h3>
+      <p><strong style="color:var(--text)">C 天只做中等强度、低冲击版本</strong>：不跳、不冲刺，强度以“能说完整句子、微微喘”为上限。如出现胸闷、心悸、头晕等不适，立刻停下坐下休息，不要硬完成。</p>
+    </div>
+  </section>
+
+  <!-- ALL -->
+  <section id="view-all" class="hidden">
+    <h2 class="section-title" style="margin-top:.2em">四日轮换总览 — 每周 4 练</h2>
+    <p style="color:var(--muted);max-width:75ch">安排示例：周一 A · 周二 B · 周四 C · 周六 D。中间留休息日，出差忙的时候顺延就行，不要连着两天硬练同一肌群。点任意一张卡，跳回今日视图看完整动作。</p>
+    <div class="grid4" id="gridAll"></div>
+    <div class="two-col" style="margin-top:1em">
+      <div class="info-card"><h3>每次 60 分钟怎么分配</h3><ul><li>热身 5 分钟：关节活动 + 轻强度激活</li><li>主训练 45 分钟：按清单顺序，组间休息 60–90 秒</li><li>收尾 10 分钟：拉伸 + 呼吸放松</li></ul></div>
+      <div class="info-card"><h3>进阶原则（很简单）</h3><ul><li>同一个动作能轻松多做 3 个以上，下次每组 +1–2 个</li><li>俯卧撑：先把上斜俯卧撑做到 4×12，再逐步降低高度、过渡到标准俯卧撑</li><li>动作变形 = 这组结束，宁可少做</li></ul></div>
+    </div>
+  </section>
+
+  <!-- DIET -->
+  <section id="view-diet" class="hidden">
+    <h2 class="section-title" style="margin-top:.2em">饮食要点 — 外卖也能执行</h2>
+    <div class="kpi-row">
+      <div class="kpi"><b>2000–2200</b><span>千卡 / 天 · 目标热量</span></div>
+      <div class="kpi"><b>120–130 g</b><span>蛋白质 / 天 · 保肌肉、抗饿</span></div>
+      <div class="kpi"><b>12:00 / 19:00</b><span>午餐 / 练后晚餐 · 早餐常跳过</span></div>
+    </div>
+    <div class="two-col" style="margin-top:1em">
+      <div class="info-card"><h3>外卖点单模板</h3><ul><li><strong style="color:var(--text)">午餐：</strong>1 份瘦肉/鸡胸/鱼虾 + 1 份绿叶菜 + 半份到 1 份主食</li><li><strong style="color:var(--text)">晚餐（练后）：</strong>蛋白质拉满：牛肉/鸡腿去皮/鸡蛋/豆腐任选 2 样 + 蔬菜 + 少量主食补能量</li><li>饮料只选无糖：水、无糖茶、黑咖啡；含糖饮料直接不点</li></ul></div>
+      <div class="info-card"><h3>点单避坑 4 条</h3><ul><li>备注“少油少盐、酱汁分开” — 每单都写</li><li>油炸、糖醋、干锅类一周最多 1 次</li><li>蛋白质不够时，加一份卤蛋/无糖酸奶/纯牛奶补上</li><li>晚上 19:00 吃完，不再加夜宵；饿了只喝水或无糖茶</li></ul></div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="view-guide" class="hidden">
+    <h2 class="section-title" style="margin-top:.2em">作息与电视操作</h2>
+    <div class="two-col">
+      <div class="info-card"><h3>工作日作息（按你的节奏）</h3><ul><li>08:00 讲课 → 11:00 回酒店休息</li><li>11:00–13:30 午休，不安排训练</li><li>14:00 讲课 → 17:00 回酒店</li><li><strong style="color:var(--text)">17:30 训练 60 分钟</strong> → 19:00 晚餐</li></ul><p>训练放在晚上，就是为了不影响上午和下午讲课的状态。</p></div>
+      <div class="info-card"><h3>遥控器怎么用</h3><ul><li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 移动焦点（黄色粗框）</li><li><kbd>确认 / OK</kbd> 打开或切换</li><li>顶部“刷新同步” = 重新加载服务器上的最新计划，改完计划后点它即可，不用重装 App</li><li>断网时 App 会显示离线版，联网后刷新即恢复最新</li></ul></div>
+    </div>
+    <div class="info-card" style="margin-top:1em"><h3>关于这个电视版</h3><p>本页按 85 寸 4K（3840×2160）设计，最低兼容 2K：文字全部用系统矢量字体渲染、字号随屏幕宽度放大，没有低分辨率图片，所以在大屏上也是清晰锐利的。</p></div>
+  </section>
+
+  <footer class="footer">
+    <span>训练计划（电视版）· 酒店自重训练 A/B/C/D</span>
+    <span id="syncTime">—</span>
+  </footer>
+</div>
+
+<script>
+var PLANS={
+ A:{name:"上肢 + 核心",color:"a",desc:"推力为主，从上斜俯卧撑起步，稳步进阶。做不动就降阶（扶墙/跪姿），不要硬撑到变形。标准、宽距、派克俯卧撑只作为后续进阶。",ex:[
+  ["热身：肩绕环 + 扩胸 + 猫牛式","5 分钟","慢慢活动开肩和胸椎，不要一上来就做俯卧撑"],
+  ["上斜俯卧撑（双手撑桌边/床沿）","4 组 × 8–12 次","起步动作：身体成一条直线，高度越低难度越大；能轻松做满再降低高度"],
+  ["跪姿俯卧撑","3 组 × 8–10 次","上斜之后的力量补充，动作全程保持躯干稳定"],
+  ["凳子臂屈伸（床沿/椅子）","3 组 × 8–12 次","练肱三头肌，肩不舒服立刻停"],
+  ["平板支撑","3 组 × 30–45 秒","腰不要塌，呼吸均匀"],
+  ["死虫式","3 组 × 每侧 8 次","慢动作，腰贴地，练深层核心"],
+  ["进阶选项（打好基础后再换）：标准 / 宽距 / 派克俯卧撑","进阶时每种 3 组 × 5–8 次","只有上斜俯卧撑能稳定做满 4×12 后，才逐步换成标准俯卧撑，不要跳级"],
+  ["拉伸：胸、肩、三头 + 深呼吸","8 分钟","每个部位 30 秒，别跳过"]
+ ]},
+ B:{name:"腿部 + 臀",color:"b",desc:"深蹲打底 + 单腿稳定性。出差住酒店，椅子和床沿就是器械。",ex:[
+  ["热身：徒手深蹲 + 弓步走 + 踝绕环","5 分钟","先把髋、膝、踝都活动开"],
+  ["自重深蹲","4 组 × 8–10 次","动作质量优先，蹲到大腿与地面平行，膝盖与脚尖同向；能轻松做满再逐步加次数"],
+  ["保加利亚分腿蹲（后脚搭床沿）","3 组 × 每侧 8–10 次","单腿力量差距最明显，这个动作补得最快"],
+  ["臀桥","3 组 × 15 次 · 顶峰停 2 秒","练臀和大腿后侧，久坐讲课最需要"],
+  ["靠墙静蹲","3 组 × 30–45 秒","膝盖不超过脚尖太多，大腿发酸是正常"],
+  ["站姿提踵","3 组 × 20 次","慢上慢下，练小腿"],
+  ["拉伸：股四头肌、腘绳肌、小腿","8 分钟","腿日拉伸别省，第二天少酸一半"]
+ ]},
+ C:{name:"燃脂 + 呼吸（中等强度 · 低冲击）",color:"c",desc:"⚠ 当前只做这个版本：不跳跃、不冲刺，能说完整句子为准。等做完检查、确认没问题，再考虑提强度。",ex:[
+  ["热身：原地踏步 + 关节活动","5 分钟","心率慢慢上来，不要突然加速"],
+  ["低冲击开合步（不跳）","4 组 × 40 秒 / 休 40 秒","左右交替迈步开合，全程脚不离地跳"],
+  ["徒手深蹲（中等速度）","4 组 × 12 次","动作连贯但不抢速度"],
+  ["站姿交替提膝","4 组 × 40 秒 / 休 40 秒","核心收紧，呼吸跟上节奏"],
+  ["登山者（慢速版）","3 组 × 30 秒","慢就是稳，心率过高就改成站姿版本"],
+  ["盒式呼吸 4-4-4-4","5 分钟","吸 4 秒、停 4 秒、呼 4 秒、停 4 秒，平复心率"],
+  ["拉伸 + 腹式呼吸收尾","8 分钟","心率回到平稳再结束，不要突然停下躺倒"]
+ ]},
+ D:{name:"全身循环",color:"d",desc:"一圈练全身，动作之间少休息，圈与圈之间休 2 分钟。共 4 圈，约 45 分钟。",ex:[
+  ["热身：踏步 + 深蹲 + 肩绕环","5 分钟","全身都热起来再进循环"],
+  ["第 1–4 圈：深蹲","每圈 12 次","循环第 1 站"],
+  ["第 1–4 圈：上斜俯卧撑","每圈 6–8 次","撑桌边/床沿完成，做不动改跪姿，保证动作标准"],
+  ["第 1–4 圈：反向弓步","每圈 每侧 6 次","练腿 + 平衡"],
+  ["第 1–4 圈：臀桥","每圈 12 次","臀部发力顶起"],
+  ["第 1–4 圈：平板支撑","每圈 30 秒","循环最后一站，撑完休 2 分钟进下一圈"],
+  ["拉伸全身 + 呼吸放松","10 分钟","胸、肩、髋、腿逐个拉一遍"]
+ ]}
+};
+var order=["A","B","C","D"];
+function weekdayPlan(d){
+  var w=d.getDay(); // 0 Sun
+  if(w===1) return {day:"A",label:"周一 · A 日"};
+  if(w===2) return {day:"B",label:"周二 · B 日"};
+  if(w===4) return {day:"C",label:"周四 · C 日"};
+  if(w===6) return {day:"D",label:"周六 · D 日"};
+  // rest days -> next training
+  if(w===3) return {day:"C",label:"周三休息 · 下一练 C（先预览）",rest:true};
+  if(w===5) return {day:"D",label:"周五休息 · 下一练 D（先预览）",rest:true};
+  return {day:"A",label:"周日休息 · 下一练 A（先预览）",rest:true};
+}
+var now=new Date();
+var todayInfo=weekdayPlan(now);
+var current=todayInfo.day;
+var dateStr=now.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+document.getElementById("dateLine").textContent=dateStr+" · 酒店训练";
+document.getElementById("syncTime").textContent="页面加载时间："+now.toLocaleString("zh-CN");
+
+function render(day){
+  current=day;
+  var p=PLANS[day];
+  document.getElementById("bigLetter").textContent=day;
+  document.getElementById("bigLetter").className="letter "+p.color;
+  document.getElementById("planName").textContent=p.name;
+  document.getElementById("planDesc").textContent=p.desc;
+  document.getElementById("heroTitle").textContent=(day===todayInfo.day && !todayInfo.rest)?("今日训练 · "+day+" 日"):(todayInfo.rest?("今日休息 · 预览 "+day+" 日"):("预览 · "+day+" 日训练"));
+  document.getElementById("scheduleHint").textContent=todayInfo.label+" ｜ 本周：周一 A · 周二 B · 周四 C · 周六 D";
+  document.getElementById("listTitle").textContent=day+" 日动作清单 · "+p.name+" · 约 60 分钟";
+  var list=document.getElementById("exList"); list.innerHTML="";
+  p.ex.forEach(function(e,i){
+    var row=document.createElement("div"); row.className="ex-row"; row.tabIndex=0;
+    row.innerHTML='<div class="ex-num">'+(i+1)+'</div><div><div class="ex-name"></div><div class="ex-tip"></div></div><div class="ex-sets"></div>';
+    row.querySelector(".ex-name").textContent=e[0];
+    row.querySelector(".ex-tip").textContent=e[2];
+    row.querySelector(".ex-sets").textContent=e[1];
+    list.appendChild(row);
+  });
+  document.querySelectorAll(".day-switch button").forEach(function(b){ b.classList.toggle("active", b.dataset.day===day); });
+}
+// all grid
+var grid=document.getElementById("gridAll");
+order.forEach(function(k){
+  var p=PLANS[k];
+  var btn=document.createElement("button"); btn.className="day-card";
+  var items=p.ex.slice(1,5).map(function(e){return "<li>"+e[0]+"</li>"}).join("");
+  btn.innerHTML='<div style="font-size:2em;font-weight:950" class="letter '+p.color+'">'+k+'</div><h3>'+p.name+'</h3><ul>'+items+'</ul>';
+  btn.addEventListener("click",function(){ switchView("today"); render(k); window.scrollTo({top:0,behavior:"smooth"}); });
+  grid.appendChild(btn);
+});
+render(current);
+
+// view switching
+function switchView(v){
+  ["today","all","diet","guide"].forEach(function(x){ document.getElementById("view-"+x).classList.toggle("hidden", x!==v); });
+  document.querySelectorAll(".nav button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.view===v?"true":"false"); });
+}
+document.querySelectorAll(".nav button").forEach(function(b){ b.addEventListener("click",function(){ switchView(b.dataset.view); }); });
+document.querySelectorAll(".day-switch button").forEach(function(b){ b.addEventListener("click",function(){ render(b.dataset.day); }); });
+document.getElementById("refreshBtn").addEventListener("click",function(){ location.reload(); });
+document.getElementById("startBtn").addEventListener("click",function(){ switchView("today"); document.getElementById("listTitle").scrollIntoView({behavior:"smooth"}); });
+
+// timer
+var total=60, remain=60, timerId=null, audioCtx=null;
+function fmt(s){ return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+function draw(){ document.getElementById("timerNum").textContent=fmt(remain); }
+document.querySelectorAll(".preset").forEach(function(b){ b.addEventListener("click",function(){ total=remain=parseInt(b.dataset.sec,10); draw(); }); });
+document.getElementById("timerStart").addEventListener("click",function(){
+  try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume(); }catch(e){}
+  if(timerId){ clearInterval(timerId); timerId=null; return; }
+  timerId=setInterval(function(){ remain--; draw(); if(remain<=0){ clearInterval(timerId); timerId=null; remain=total; draw();
+    try{ if(audioCtx){ var o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=880; g.gain.value=0.15; o.start(); o.stop(audioCtx.currentTime+0.6);} }catch(e){}
+  } },1000);
+});
+document.getElementById("timerReset").addEventListener("click",function(){ if(timerId){clearInterval(timerId);timerId=null;} remain=total; draw(); });
+draw();
+
+// Remote / keyboard spatial navigation
+document.addEventListener("keydown",function(e){
+  var keys=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+  if(keys.indexOf(e.key)===-1) return;
+  var focusables=Array.prototype.slice.call(document.querySelectorAll("button, [tabindex='0']")).filter(function(el){ return el.offsetParent!==null; });
+  if(!focusables.length) return;
+  var active=document.activeElement;
+  if(focusables.indexOf(active)===-1){ focusables[0].focus(); e.preventDefault(); return; }
+  var r=active.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  var best=null, bestScore=1e18;
+  focusables.forEach(function(el){ if(el===active) return; var b=el.getBoundingClientRect(), x=b.left+b.width/2, y=b.top+b.height/2, dx=x-cx, dy=y-cy;
+    var ok=false, primary=0, secondary=0;
+    if(e.key==="ArrowRight"&&dx>8){ok=true;primary=dx;secondary=Math.abs(dy);}
+    if(e.key==="ArrowLeft"&&dx<-8){ok=true;primary=-dx;secondary=Math.abs(dy);}
+    if(e.key==="ArrowDown"&&dy>8){ok=true;primary=dy;secondary=Math.abs(dx);}
+    if(e.key==="ArrowUp"&&dy<-8){ok=true;primary=-dy;secondary=Math.abs(dx);}
+    if(!ok) return; var score=primary+secondary*2.2; if(score<bestScore){bestScore=score;best=el;}
+  });
+  if(best){ best.focus(); best.scrollIntoView({block:"nearest",behavior:"smooth"}); e.preventDefault(); }
+});
+</script>
+</body>
+</html>
