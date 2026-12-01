@@ -1,1 +1,1 @@
-{"apkUrl":"https://cdn.jsdelivr.net/gh/githubNNb/training-tv-plan@main/app-release.apk","apkVersionCode":10,"apkVersionName":"3.3","changelog":"改走 jsDelivr CDN：电视连不上 GitHub Pages，页面、视频和安装包都改到国内能打开的 CDN；训练内容与 v3.2 完全相同","pageVersion":"3.3"}
+{"apkUrl":"https://cdn.jsdelivr.net/gh/githubNNb/training-tv-plan@main/app-release.apk","apkVersionCode":12,"apkVersionName":"3.5","changelog":"两次尝试走两条路：第1次下载页面渲染（走CDN），失败后第2次直接打开GitHub Pages；错误页会写明下载失败的具体原因。页面内容与v3.4相同","pageVersion":"3.4"}
